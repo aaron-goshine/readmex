@@ -16,14 +16,15 @@ class MainWindowController: NSWindowController {
         window.title = "MarkVault"
         window.center()
         self.init(window: window)
+        setupWebView()
     }
 
-    override func windowDidLoad() {
-        super.windowDidLoad()
+    private func setupWebView() {
+        guard let contentView = window?.contentView else { return }
         let config = WKWebViewConfiguration()
-        webView = WKWebView(frame: window!.contentView!.bounds, configuration: config)
+        webView = WKWebView(frame: contentView.bounds, configuration: config)
         webView.autoresizingMask = [.width, .height]
-        window?.contentView?.addSubview(webView)
+        contentView.addSubview(webView)
     }
 
     func load(url: URL) {

@@ -6,6 +6,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
+        // Always create window so there is always a visible GUI
+        windowController = MainWindowController()
+        windowController?.showWindow(nil)
+
         if let path = CommandLine.arguments.dropFirst().first {
             openFile(at: URL(fileURLWithPath: path))
         }

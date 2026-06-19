@@ -21,6 +21,29 @@ targets:
           - "App/Info.plist"
     info:
       path: MarkVault/App/Info.plist
+      properties:
+        CFBundleDisplayName: MarkVault
+        NSHighResolutionCapable: true
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Markdown Document
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes:
+              - net.daringfireball.markdown
+              - public.plain-text
+            CFBundleTypeExtensions:
+              - md
+              - markdown
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: net.daringfireball.markdown
+            UTTypeDescription: Markdown Document
+            UTTypeConformsTo:
+              - public.plain-text
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - md
+                - markdown
+              public.mime-type: text/markdown
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aarongoshine.MarkVault
